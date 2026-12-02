@@ -1,10 +1,10 @@
 import express from "express";
-import { requestLogger } from "./src/middleware/request-logger";
-import { pool } from "./src/db/pool";
-import { notFound } from "./src/middleware/not-found";
-import { errorHandler } from "./src/middleware/error-handler";
 import cookieParser from "cookie-parser";
-import { authRouter } from "./src/modules/auth/auth.routes";
+import { authRouter } from "./src/modules/auth/auth.routes.js";
+import { notFound } from "./src/middleware/not-found.js";
+import { errorHandler } from "./src/middleware/error-handler.js";
+import { pool } from "./src/db/pool.js";
+import { requestLogger } from "./src/middleware/request-logger.js";
 
 export function createApp() {
   const app = express();

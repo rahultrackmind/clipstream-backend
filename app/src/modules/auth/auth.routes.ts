@@ -1,10 +1,10 @@
 import { Router } from "express";
 import { z } from "zod";
-import { parse } from "../../lib/validate";
-import { requireAuth } from "../../middleware/require-auth";
-import { findUserById } from "../users/users.repository";
-import * as auth from "./auth.service";
-import { clearAuthCookies, setAuthCookies } from "./cookies";
+import { parse } from "../../lib/validate.js";
+import { requireAuth } from "../../middleware/require-auth.js";
+import { findUserById } from "../users/users.repository.js";
+import * as auth from "./auth.service.js";
+import { clearAuthCookies, setAuthCookies } from "./cookies.js";
 
 const signupSchema = z.object({
   email: z.email(),

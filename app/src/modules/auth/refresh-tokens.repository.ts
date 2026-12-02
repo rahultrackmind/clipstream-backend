@@ -1,6 +1,6 @@
 import { createHash, randomBytes } from "node:crypto";
-import { pool } from "../../db/pool";
-import { uuidv7 } from "../../lib/ids";
+import { pool } from "../../db/pool.js";
+import { uuidv7 } from "../../lib/ids.js";
 
 const TTL_DAYS = 30;
 const hashToken = (token: string) =>

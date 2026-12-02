@@ -1,5 +1,5 @@
 import type { Response } from "express";
-import { isProd } from "../../config/env";
+import { isProd } from "../../config/env.js";
 
 const base = { httpOnly: true, secure: isProd, sameSite: "lax" as const };
 

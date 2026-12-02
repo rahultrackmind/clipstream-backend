@@ -1,5 +1,5 @@
 import { createHmac, timingSafeEqual } from "node:crypto";
-import { env } from "../../config/env";
+import { env } from "../../config/env.js";
 
 const HEADER = Buffer.from(
   JSON.stringify({ alg: "HS256", typ: "JWT" }),

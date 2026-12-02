@@ -5,7 +5,10 @@
   "main": "app/server.ts",
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1",
-    "dev": "tsx watch app/server.ts"
+    "dev": "tsx watch app/server.ts",
+    "migration:create": "node scripts/create-migration.mjs",
+    "migrate": "tsx app/src/db/migrate.ts",
+    "typecheck": "tsc --noEmit"
   },
   "keywords": [],
   "author": "",

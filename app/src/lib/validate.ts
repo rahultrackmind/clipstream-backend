@@ -1,5 +1,5 @@
 import type { ZodType } from "zod";
-import { HttpError } from "./http-error";
+import { HttpError } from "./http-error.js";
 //Turns a failed Zod validation into our standard 400 error, so every route validates the same way:
 export function parse<T>(schema: ZodType<T>, data: unknown): T {
   const result = schema.safeParse(data);

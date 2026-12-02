@@ -1,6 +1,6 @@
 import { readdir, readFile } from "node:fs/promises";
 import path from "node:path";
-import { pool } from "./pool";
+import { pool } from "./pool.js";
 
 const DIR = path.join(process.cwd(), "migrations");
 const LOCK_ID = 7_270_001; //any fixed number shared by all instances
@@ -9,7 +9,7 @@ async function migrate() {
   const client = await pool.connect();
 
   try {
-    await client.query("SELECT pg_advisory_lock($1", [LOCK_ID]);
+    await client.query("SELECT pg_advisory_lock($1)", [LOCK_ID]);
     await client.query(
       `CREATE TABLE IF NOT EXISTS schema_migrations ( name text PRIMARY KEY, applied_at timestamptz NOT NULL DEFAULT now())`,
     );

@@ -1,9 +1,9 @@
-import { HttpError } from "../../lib/http-error";
-import { uuidv7 } from "../../lib/ids";
-import { hashPassword, verifyPassword } from "./password";
-import { signAccessToken } from "./jwt";
-import * as users from "../users/users.repository";
-import * as refreshTokens from "./refresh-tokens.repository";
+import { HttpError } from "../../lib/http-error.js";
+import { uuidv7 } from "../../lib/ids.js";
+import { hashPassword, verifyPassword } from "./password.js";
+import { signAccessToken } from "./jwt.js";
+import * as users from "../users/users.repository.js";
+import * as refreshTokens from "./refresh-tokens.repository.js";
 
 const dummyHash = hashPassword("placeholder-for-timing");
 

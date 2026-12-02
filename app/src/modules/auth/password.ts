@@ -20,6 +20,12 @@ function derive(
   });
 }
 
+export async function hashPassword(password: string): Promise<string> {
+  const salt = randomBytes(16);
+  const key = await derive(password, salt, N, R, P, KEYLEN);
+  return `scrypt$${N}$${R}$${P}$${salt.toString("base64")}$${key.toString("base64")}`;
+}
+
 export async function verifyPassword(
   password: string,
   stored: string,
