@@ -5,6 +5,7 @@ import { notFound } from "./src/middleware/not-found.js";
 import { errorHandler } from "./src/middleware/error-handler.js";
 import { pool } from "./src/db/pool.js";
 import { requestLogger } from "./src/middleware/request-logger.js";
+import { uploadsRouter } from "./src/modules/uploads/uploads.routes.js";
 
 export function createApp() {
   const app = express();
@@ -22,7 +23,7 @@ export function createApp() {
     res.json({ ok: true, database: "reachable" });
   });
   app.use("/auth", authRouter);
-
+  app.use("/uploads", uploadsRouter);
   app.use(notFound);
   app.use(errorHandler);
   return app;

@@ -1,0 +1,3 @@
+pipe() has a serious flaw: it doesn't handle errors or cleanup. If the destination fails (disk full, S3 connection dropped), the source keeps its file open. If the client disconnects mid-upload, the half-written destination file is never closed. Each error leaks a file handle or socket, and a long-running server eventually runs out.
+
+pipeline() from node:stream/promises fixes this. It connects any number of streams with backpressure between each pair, and if any one of them fails, it destroys all of them and rejects the promise with the error. One place to catch, nothing leaked.

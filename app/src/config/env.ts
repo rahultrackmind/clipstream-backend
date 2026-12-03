@@ -15,6 +15,7 @@ export const env = {
   port: Number(process.env.PORT ?? 3000),
   databaseUrl: required("DATABASE_URL"),
   jwtSecret: required("JWT_SECRET"),
+  maxUploadBytes: Number(process.env.MAX_UPLOAD_BYTES ?? 5 * 1024 ** 3), //5 GB
 };
 
 if (env.jwtSecret.length < 32) {
