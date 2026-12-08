@@ -16,6 +16,12 @@ export const env = {
   databaseUrl: required("DATABASE_URL"),
   jwtSecret: required("JWT_SECRET"),
   maxUploadBytes: Number(process.env.MAX_UPLOAD_BYTES ?? 5 * 1024 ** 3), //5 GB
+  s3Endpoint: required("S3_ENDPOINT"),
+  s3PublicEndpoint: required("S3_PUBLIC_ENDPOINT"),
+  s3Region: process.env.S3_REGION ?? "us-east-1",
+  s3AccessKey: required("S3_ACCESS_KEY"),
+  s3SecretKey: required("S3_SECRET_KEY"),
+  s3Bucket: required("S3_BUCKET"),
 };
 
 if (env.jwtSecret.length < 32) {

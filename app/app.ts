@@ -6,6 +6,7 @@ import { errorHandler } from "./src/middleware/error-handler.js";
 import { pool } from "./src/db/pool.js";
 import { requestLogger } from "./src/middleware/request-logger.js";
 import { uploadsRouter } from "./src/modules/uploads/uploads.routes.js";
+import { videosRouter } from "./src/modules/videos/videos.routes.js";
 
 export function createApp() {
   const app = express();
@@ -23,7 +24,7 @@ export function createApp() {
     res.json({ ok: true, database: "reachable" });
   });
   app.use("/auth", authRouter);
-  app.use("/uploads", uploadsRouter);
+  app.use("/videos", videosRouter);
   app.use(notFound);
   app.use(errorHandler);
   return app;

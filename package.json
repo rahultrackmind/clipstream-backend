@@ -8,13 +8,16 @@
     "dev": "tsx watch app/server.ts",
     "migration:create": "node scripts/create-migration.mjs",
     "migrate": "tsx app/src/db/migrate.ts",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "storage:init": "tsx app/src/storage/ensure-bucket.ts"
   },
   "keywords": [],
   "author": "",
   "license": "ISC",
   "type": "module",
   "dependencies": {
+    "@aws-sdk/client-s3": "^3.1184.0",
+    "@aws-sdk/s3-request-presigner": "^3.1184.0",
     "cookie-parser": "^1.4.7",
     "express": "^5.3.0",
     "pg": "^8.23.1",
