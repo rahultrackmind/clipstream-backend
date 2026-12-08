@@ -15,7 +15,7 @@ export function setAuthCookies(
   });
   res.cookie("refresh_token", refreshToken, {
     ...base,
-    path: "/auth",
+    path: "/api/auth",
     maxAge: 30 * 24 * 60 * 60 * 1000,
   });
 }
