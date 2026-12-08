@@ -4,6 +4,7 @@ import { uuidv7 } from "../../lib/ids.js";
 import { detectVideoContainer } from "../../lib/file-signature.js";
 import * as storage from "../../storage/multipart.js";
 import * as videos from "./videos.repository.js";
+import { enqueueProcessing } from "../../queue/queues.js";
 
 const ALLOWED_TYPES = new Set(["video/mp4", "video/quicktime", "video/webm"]);
 const MIN_PART = 8 * 1024 * 1024;
@@ -154,7 +155,11 @@ export async function completeUpload(ownerId: string, videoId: string) {
   }
 
   await videos.transitionStatus(v.id, "uploading", "uploaded");
-  // Day 6: queue the processing job here.
+  const won = await videos.transitionStatus(v.id, "uploading", "uploaded");
+  if (won) {
+    await enqueueProcessing(v.id, v.rawKey);
+    await publishStatus(v.id, "uploaded");
+  }
   return { status: "uploaded" as const };
 }
 export async function abortUpload(ownerId: string, videoId: string) {
